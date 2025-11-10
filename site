@@ -1,0 +1,332 @@
+import React, { useState, useEffect } from 'react';
+import { ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Play } from 'lucide-react';
+
+const VideoProductionWebsite = () => {
+  const [currentPage, setCurrentPage] = useState('home');
+  const [hoverSide, setHoverSide] = useState('center');
+  const [selectedService, setSelectedService] = useState(null);
+  const [hoveredService, setHoveredService] = useState(null);
+  const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
+  const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
+
+  const cinematographyServices = [
+    'Reklam Filmi',
+    'Tanıtım Filmi',
+    'Klip',
+    'Post Prodüksiyon',
+    'Youtube Programı'
+  ];
+
+  const videographyServices = [
+    'Konser Çekimi',
+    'Podcast Çekimi',
+    'Toplantı Çekimi',
+    'Backstage Çekimi',
+    'Video Düzenleme',
+    'Düğün Çekimi'
+  ];
+
+  const portfolioVideos = [
+    { title: 'Proje 1', thumbnail: 'https://via.placeholder.com/400x225/1a1a1a/ffffff?text=Video+1' },
+    { title: 'Proje 2', thumbnail: 'https://via.placeholder.com/400x225/2a2a2a/ffffff?text=Video+2' },
+    { title: 'Proje 3', thumbnail: 'https://via.placeholder.com/400x225/3a3a3a/ffffff?text=Video+3' },
+    { title: 'Proje 4', thumbnail: 'https://via.placeholder.com/400x225/4a4a4a/ffffff?text=Video+4' },
+    { title: 'Proje 5', thumbnail: 'https://via.placeholder.com/400x225/5a5a5a/ffffff?text=Video+5' }
+  ];
+
+  const portfolioPhotos = [
+    'https://via.placeholder.com/300x200/ff6b35/ffffff?text=Foto+1',
+    'https://via.placeholder.com/300x200/f7931e/ffffff?text=Foto+2',
+    'https://via.placeholder.com/300x200/c2c2c2/333333?text=Foto+3',
+    'https://via.placeholder.com/300x200/a8dadc/333333?text=Foto+4',
+    'https://via.placeholder.com/300x200/457b9d/ffffff?text=Foto+5'
+  ];
+
+  const HomePage = () => (
+    <div className="min-h-screen bg-black text-white">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-black/80 backdrop-blur-lg z-50 border-b border-gray-800">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex justify-between items-center">
+            <div className="text-2xl font-bold">LOGO</div>
+            <div className="flex gap-8 text-sm">
+              <a href="#" className="hover:text-orange-500 transition-colors">Hakkımızda</a>
+              <a href="#" className="hover:text-orange-500 transition-colors">Hizmetler</a>
+              <a href="#" className="hover:text-orange-500 transition-colors">Çalışmalar</a>
+              <a href="#" className="hover:text-orange-500 transition-colors">Referanslar</a>
+              <a href="#" className="hover:text-orange-500 transition-colors">İletişim</a>
+              <a href="#" className="hover:text-orange-500 transition-colors">Blog</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section - ANI VİDEOSU */}
+      <div className="pt-20 min-h-screen flex items-center justify-center bg-gradient-to-b from-black via-gray-900 to-black">
+        <div className="text-center px-6 py-20">
+          <h1 className="text-7xl font-bold mb-6 bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
+            ANI VİDEOSU
+          </h1>
+          <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+            Her anınızı sinematik bir şahesere dönüştürün. Profesyonel video prodüksiyon hizmetleri ile hikayenizi anlatalım.
+          </p>
+          <button className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-full text-lg font-semibold transition-all transform hover:scale-105">
+            Keşfet
+          </button>
+        </div>
+      </div>
+
+      {/* Interactive Split Section */}
+      <div className="relative h-screen flex overflow-hidden">
+        <div
+          className={`relative flex-1 transition-all duration-700 ease-in-out ${
+            hoverSide === 'left' ? 'flex-[1.5]' : hoverSide === 'right' ? 'flex-[0.5]' : 'flex-1'
+          }`}
+          onMouseEnter={() => setHoverSide('left')}
+          onMouseLeave={() => setHoverSide('center')}
+          onClick={() => setCurrentPage('cinematography')}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-orange-600 to-red-600 cursor-pointer">
+            <div className="h-full flex items-center justify-center">
+              <h2 className="text-6xl font-bold text-white">Cinematography</h2>
+            </div>
+          </div>
+        </div>
+
+        {/* Divider Line */}
+        <div className="w-1 bg-white z-10"></div>
+
+        <div
+          className={`relative flex-1 transition-all duration-700 ease-in-out ${
+            hoverSide === 'right' ? 'flex-[1.5]' : hoverSide === 'left' ? 'flex-[0.5]' : 'flex-1'
+          }`}
+          onMouseEnter={() => setHoverSide('right')}
+          onMouseLeave={() => setHoverSide('center')}
+          onClick={() => setCurrentPage('videography')}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 cursor-pointer">
+            <div className="h-full flex items-center justify-center">
+              <h2 className="text-6xl font-bold text-white">Videography</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const ServicePage = ({ title, services, gradient }) => (
+    <div className="min-h-screen bg-black text-white pt-20">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-black/80 backdrop-blur-lg z-50 border-b border-gray-800">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex justify-between items-center">
+            <div 
+              className="text-2xl font-bold cursor-pointer hover:text-orange-500 transition-colors"
+              onClick={() => setCurrentPage('home')}
+            >
+              ← ANA SAYFA
+            </div>
+            <div className="text-2xl font-bold">{title}</div>
+          </div>
+        </div>
+      </nav>
+
+      <div className="flex min-h-screen pt-6">
+        {/* Services Sidebar */}
+        <div className="w-80 p-8 relative">
+          <h3 className="text-3xl font-bold mb-12 bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
+            HİZMETLER
+          </h3>
+          <div className="space-y-4 relative">
+            {services.map((service, index) => (
+              <div
+                key={index}
+                className="relative"
+                onMouseEnter={() => setHoveredService(index)}
+                onMouseLeave={() => setHoveredService(null)}
+              >
+                <button
+                  onClick={() => setSelectedService(service)}
+                  className="w-full text-left px-6 py-4 text-lg font-medium transition-all duration-300 relative z-10"
+                >
+                  {service}
+                </button>
+              </div>
+            ))}
+            {/* Smooth Gray Bubble */}
+            <div
+              className="absolute left-0 w-full h-14 bg-gray-800 rounded-xl transition-all duration-500 ease-out"
+              style={{
+                top: hoveredService !== null ? `${hoveredService * 64}px` : '-100px',
+                opacity: hoveredService !== null ? 1 : 0
+              }}
+            />
+          </div>
+        </div>
+
+        {/* Main Content Area */}
+        <div className="flex-1 p-8">
+          {selectedService ? (
+            <PortfolioPage service={selectedService} />
+          ) : (
+            <div className="flex items-center justify-center h-full">
+              <p className="text-2xl text-gray-500">Bir hizmet seçin</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+
+  const PortfolioPage = ({ service }) => {
+    const handleVideoScroll = (e) => {
+      const scrollAmount = e.deltaY;
+      if (scrollAmount > 0 && currentVideoIndex < portfolioVideos.length - 1) {
+        setCurrentVideoIndex(prev => prev + 1);
+      } else if (scrollAmount < 0 && currentVideoIndex > 0) {
+        setCurrentVideoIndex(prev => prev - 1);
+      }
+    };
+
+    return (
+      <div className="space-y-8">
+        <h2 className="text-4xl font-bold mb-8">{service} - Portfolio</h2>
+
+        {/* Video Gallery with Smooth Rounded Rectangle */}
+        <div className="relative">
+          <div
+            className="bg-gray-900 rounded-3xl p-8 relative overflow-hidden"
+            onWheel={handleVideoScroll}
+            style={{ minHeight: '500px' }}
+          >
+            <div className="relative" style={{ height: '400px' }}>
+              {portfolioVideos.map((video, index) => {
+                const distance = Math.abs(index - currentVideoIndex);
+                const opacity = distance === 0 ? 1 : distance === 1 ? 0.4 : 0.2;
+                const scale = distance === 0 ? 1 : distance === 1 ? 0.85 : 0.7;
+                const translateY = (index - currentVideoIndex) * 280;
+
+                return (
+                  <div
+                    key={index}
+                    className="absolute left-1/2 transform -translate-x-1/2 transition-all duration-500 ease-out cursor-pointer"
+                    style={{
+                      top: '50%',
+                      transform: `translate(-50%, calc(-50% + ${translateY}px)) scale(${scale})`,
+                      opacity: opacity,
+                      zIndex: distance === 0 ? 10 : 5 - distance,
+                      pointerEvents: distance === 0 ? 'auto' : 'none'
+                    }}
+                  >
+                    <div className="relative group">
+                      <img
+                        src={video.thumbnail}
+                        alt={video.title}
+                        className="rounded-2xl shadow-2xl"
+                        style={{ width: '500px', height: '280px' }}
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Play className="w-16 h-16 text-white" fill="white" />
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Navigation Controls */}
+            <div className="absolute right-8 top-1/2 transform -translate-y-1/2 flex flex-col gap-4">
+              <button
+                onClick={() => currentVideoIndex > 0 && setCurrentVideoIndex(prev => prev - 1)}
+                className="p-3 bg-white/10 hover:bg-white/20 rounded-full transition-all disabled:opacity-30"
+                disabled={currentVideoIndex === 0}
+              >
+                <ChevronUp className="w-6 h-6" />
+              </button>
+              <div className="flex flex-col items-center gap-2">
+                {portfolioVideos.map((_, index) => (
+                  <div
+                    key={index}
+                    className={`w-2 h-2 rounded-full transition-all ${
+                      index === currentVideoIndex ? 'bg-orange-500 h-8' : 'bg-gray-600'
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                onClick={() => currentVideoIndex < portfolioVideos.length - 1 && setCurrentVideoIndex(prev => prev + 1)}
+                className="p-3 bg-white/10 hover:bg-white/20 rounded-full transition-all disabled:opacity-30"
+                disabled={currentVideoIndex === portfolioVideos.length - 1}
+              >
+                <ChevronDown className="w-6 h-6" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Photo Gallery with Horizontal Scroll */}
+        <div className="bg-gray-900 rounded-3xl p-8">
+          <h3 className="text-2xl font-bold mb-6">Fotoğraflar</h3>
+          <div className="relative">
+            <div className="overflow-hidden">
+              <div
+                className="flex gap-6 transition-transform duration-500 ease-out"
+                style={{
+                  transform: `translateX(-${currentPhotoIndex * 320}px)`
+                }}
+              >
+                {portfolioPhotos.map((photo, index) => (
+                  <img
+                    key={index}
+                    src={photo}
+                    alt={`Photo ${index + 1}`}
+                    className="rounded-xl flex-shrink-0"
+                    style={{ width: '300px', height: '200px', objectFit: 'cover' }}
+                  />
+                ))}
+              </div>
+            </div>
+            
+            {/* Photo Navigation */}
+            <button
+              onClick={() => currentPhotoIndex > 0 && setCurrentPhotoIndex(prev => prev - 1)}
+              className="absolute left-4 top-1/2 transform -translate-y-1/2 p-3 bg-black/50 hover:bg-black/70 rounded-full transition-all disabled:opacity-30"
+              disabled={currentPhotoIndex === 0}
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+            <button
+              onClick={() => currentPhotoIndex < portfolioPhotos.length - 1 && setCurrentPhotoIndex(prev => prev + 1)}
+              className="absolute right-4 top-1/2 transform -translate-y-1/2 p-3 bg-black/50 hover:bg-black/70 rounded-full transition-all disabled:opacity-30"
+              disabled={currentPhotoIndex === portfolioPhotos.length - 1}
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div>
+      {currentPage === 'home' && <HomePage />}
+      {currentPage === 'cinematography' && (
+        <ServicePage
+          title="CINEMATOGRAPHY"
+          services={cinematographyServices}
+          gradient="from-orange-600 to-red-600"
+        />
+      )}
+      {currentPage === 'videography' && (
+        <ServicePage
+          title="VIDEOGRAPHY"
+          services={videographyServices}
+          gradient="from-blue-600 to-purple-600"
+        />
+      )}
+    </div>
+  );
+};
+
+export default VideoProductionWebsite;
